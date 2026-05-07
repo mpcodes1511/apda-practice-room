@@ -1,0 +1,104 @@
+@import "tailwindcss";
+
+/* --------------------------------------------------------------
+ * Palette
+ *
+ * Inspiration: a debate handbook bound in cream linen with
+ * leather corner-blocks. Restrained, analytical, institutional.
+ *
+ *   paper   — cream off-white background
+ *   ink     — warm slate text
+ *   accent  — deep rust / leather (used sparingly for emphasis)
+ * ------------------------------------------------------------ */
+
+@theme {
+  --color-paper-50:  #fdfcf9;
+  --color-paper-100: #faf8f1;
+  --color-paper-200: #f4f0e6;
+  --color-paper-300: #ebe5d6;
+
+  --color-ink-50:  #f5f4f1;
+  --color-ink-100: #e9e7e1;
+  --color-ink-200: #d4d1c8;
+  --color-ink-300: #b6b1a4;
+  --color-ink-400: #8e8878;
+  --color-ink-500: #6b6557;
+  --color-ink-600: #4f4a3e;
+  --color-ink-700: #38342b;
+  --color-ink-800: #25221b;
+  --color-ink-900: #15130f;
+  --color-ink-950: #0b0a08;
+
+  --color-accent-50:  #fef3ec;
+  --color-accent-100: #fce0cf;
+  --color-accent-200: #f7be9b;
+  --color-accent-300: #ee9462;
+  --color-accent-400: #d9701a;   /* hover */
+  --color-accent-500: #b35216;   /* primary action */
+  --color-accent-600: #92400e;   /* hover-dark */
+  --color-accent-700: #7c2d12;   /* leather */
+  --color-accent-800: #5d1f0c;
+  --color-accent-900: #3f1407;
+
+  --font-sans:  var(--font-sans-family,  ui-sans-serif, system-ui, sans-serif);
+  --font-serif: var(--font-serif-family, ui-serif, Georgia, "Source Serif", serif);
+  --font-mono:  ui-monospace, SFMono-Regular, "JetBrains Mono", Menlo, monospace;
+}
+
+:root {
+  color-scheme: light dark;
+  --bg: var(--color-paper-50);
+  --fg: var(--color-ink-900);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: var(--color-ink-950);
+    --fg: var(--color-paper-100);
+  }
+}
+
+html, body {
+  background: var(--bg);
+  color: var(--fg);
+}
+
+body {
+  font-family: var(--font-sans);
+  font-feature-settings: "ss01", "cv11";
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.font-serif {
+  font-family: var(--font-serif);
+  font-feature-settings: "kern", "liga", "onum";
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+/* Subtle base link style — cards and pages add their own where needed. */
+a {
+  text-underline-offset: 2px;
+}
+
+/* Selection — use the accent. */
+::selection {
+  background: var(--color-accent-100);
+  color: var(--color-ink-900);
+}
+
+@media (prefers-color-scheme: dark) {
+  ::selection {
+    background: var(--color-accent-700);
+    color: var(--color-paper-100);
+  }
+}
+
+/* "smallcaps" utility for headers like §-references */
+.smallcaps {
+  font-variant: small-caps;
+  letter-spacing: 0.04em;
+}
